@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+
+        int[][] my_pos = new int[2][2];
+        my_pos[0][0] = sc.nextInt();
+        my_pos[0][1] = sc.nextInt();
+        my_pos[1][0] = sc.nextInt();
+        my_pos[1][1] = sc.nextInt();
+
+        """
+            ( x1이 사각형 100보다 크거나 같고 200보다 작거나 같을 때 y1이 100보다 크거나 같고 200보다 작거나 같을 때 ) 또는
+            ( x2가 100보다 크거나 같고 200보다 작거나 같을 때 y2가 100보다 크거나 같고 200보다 작거나 같을 때 )
+            즉, 사각형 (pos(x1, y1), pos(x2,y2)) 과 충돌할 때 True 반환
+            아니라면, False
+        ""'
+        if(((my_pos[0][0] >= 100 && my_pos[0][0] <= 200) && (my_pos[0][1] >= 100 && my_pos[0][1] <= 200)) ||
+                ((my_pos[1][0] >= 100 && my_pos[1][0] <= 200) && (my_pos[1][1] >= 100 && my_pos[1][1] <= 200))){
+            System.out.print("True");
+        }
+        else{
+            System.out.print("False");
+        }
+    }
+}

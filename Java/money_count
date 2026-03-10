@@ -1,0 +1,33 @@
+import java.util.Scanner;
+
+public class Main
+{
+   static String more_one(int x, int money){
+      if(money/x > 1) return "(s)";
+      else return "";
+   }
+   public static void main(String[] arg){
+      Scanner sc = new Scanner(System.in);
+      int money = sc.nextInt();
+      String s = "(s)";
+
+      """
+        2개 이상은 (s)를 붙혀줘야함
+      """
+      if(money/50000 > 0) System.out.printf("%d 50,000won bill%s\n", money/50000, more_one(50000, money));
+      money = money%50000;
+      if(money/10000 > 0) System.out.printf("%d 10,000won bill%s\n", money/10000, more_one(10000, money));
+      money = money%10000;
+      if(money/1000 > 0) System.out.printf("%d 1,000won bill%s\n", money/1000, more_one(1000, money));
+      money = money%1000;
+      if(money/500 > 0) System.out.printf("%d 500won coin%s\n", money/500, more_one(500, money));
+      money = money%500;
+      if (money/100 > 0) System.out.printf("%d 100won coin%s\n", money/100, more_one(100, money));
+      money = money%100;
+      if (money/50 > 0) System.out.printf("%d 50won coin%s\n", money/50, more_one(50, money));
+      money = money%50;
+      if (money/10 > 0) System.out.printf("%d 10won coin%s\n", money/10, more_one(10, money));
+      money = money%10;
+      if (money>0) System.out.printf("%d 1won coin%s", money,more_one(1, money));
+   }
+}
